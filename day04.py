@@ -8,14 +8,7 @@ class Conflict(ValueError):
     pass
 
 colors = 'roygbv'
-
 barcodes = get_input(day=4)
-# barcodes = """rgbrgbrgbr
-# ?rv
-# o??v???y
-# ??bg?v??
-# ??b?????
-# ???""".splitlines()
 
 
 def stack_hints(barcode, L):
@@ -56,10 +49,10 @@ def brutefore(barcode):
                 return instr
     raise ValueError
 
+# part 1
 print(sum(len(brutefore(b)) for b in barcodes))
 
-
-
+# part 2
 barcode = ''.join(barcodes)
 for L in range(1, len(barcode)):
     try:
